@@ -187,9 +187,7 @@ neutron_ovn_agent_init_overrides: >-
       removed_in='2026.2')
   }}
 
-###
-### UWSGI
-###
+# Neutron uWSGI settings
 neutron_wsgi_processes_max: 16
 neutron_wsgi_processes: "{{ [[ansible_facts['processor_vcpus'] | default(1), 1] | max * 2, neutron_wsgi_processes_max] | min }}"
 neutron_wsgi_threads: 1
@@ -199,6 +197,7 @@ neutron_uwsgi_tls:
 
 ###
 ### Quotas
+### https://docs.openstack.org/neutron/latest/admin/ops-quotas.html
 ###
 neutron_default_quota: -1
 neutron_default_quota_mapping:
