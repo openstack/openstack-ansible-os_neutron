@@ -56,12 +56,12 @@ neutron_apparmor_profile_overrides:
     content: |
         /etc/neutron/dnsmasq-neutron.conf r,
         /openstack/venvs/neutron-*/etc/neutron/dnsmasq-neutron.conf r,
-        /var/lib/neutron/dhcp/*/leases rw,
-        /var/lib/neutron/dhcp/*/pid rw,
-        /var/lib/neutron/dhcp/*/host r,
-        /var/lib/neutron/dhcp/*/addn_hosts r,
-        /var/lib/neutron/dhcp/*/opts r,
-        /var/lib/neutron/dhcp/*/leases rw,
+        /var/lib/neutron/dhcp/**/leases rw,
+        /var/lib/neutron/dhcp/**/pid rw,
+        /var/lib/neutron/dhcp/**/host r,
+        /var/lib/neutron/dhcp/**/addn_hosts r,
+        /var/lib/neutron/dhcp/**/opts r,
+        /var/lib/neutron/dhcp/**/interface r,
     condition: "{{ (neutron_dhcp | bool and neutron_services['neutron-dhcp-agent']['group'] in group_names) }}"
   - profile: "usr.sbin.haproxy"
     content: |
